@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>قانون لوجنيوس | Logenius Law</title>
+
+  <!-- 1. قسم التصميم والألوان (CSS) -->
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: #0f172a;
+      color: #ffffff;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background-color: #1e293b;
+      max-width: 500px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .formula-box {
+      background-color: #0f172a;
+      color: #38bdf8;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      font-weight: bold;
+      line-height: 1.8;
+    }
+
+    .input-group {
+      margin: 15px 0;
+      text-align: right;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      background-color: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background-color: #064e3b;
+      color: #4ade80;
+      font-size: 18px;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 2. قسم الواجهة والعناوين (HTML) -->
+  <div class="card">
+    <h2>قانون لوجنيوس لتكلفة التوقف والانطلاق 🚗<br>Logenius Stop-Go Law</h2>
+    <p>المبتكر: لوجنيوس | Author: Logenius</p>
+
+    <div class="formula-box">
+      المسافة المكافئة = المسافة + (التوقفات × السرعة² ÷ 200)<br>
+      DL = D + (N × V² / 200)
+    </div>
+
+    <div class="input-group">
+      <label>المسافة الفعلية (كم) | Actual Distance (km):</label>
+      <input type="number" id="distance" placeholder="مثال: 10">
+    </div>
+
+    <div class="input-group">
+      <label>عدد مرات التوقف | Number of Stops:</label>
+      <input type="number" id="stops" placeholder="مثال: 5">
+    </div>
+
+    <div class="input-group">
+      <label>السرعة المتوسطة (كم/ساعة) | Average Speed (km/h):</label>
+      <input type="number" id="speed" placeholder="مثال: 60">
+    </div>
+
+    <button onclick="calculateLaw()">احسب النتيجة | Calculate</button>
+
+    <div class="result-box" id="result"></div>
+  </div>
+
+  <!-- 3. قسم البرمجة والحساب (JavaScript) -->
+  <script>
+    function calculateLaw() {
+      // أخذ الأرقام من الخانات
+      let d = parseFloat(document.getElementById("distance").value);
+      let n = parseFloat(document.getElementById("stops").value);
+      let v = parseFloat(document.getElementById("speed").value);
+      let resultBox = document.getElementById("result");
+
+      // التأكد من إدخال جميع الأرقام
+      if (isNaN(d) || isNaN(n) || isNaN(v)) {
+        resultBox.style.display = "block";
+        resultBox.style.backgroundColor = "#7f1d1d";
+        resultBox.style.color = "#fca5a5";
+        resultBox.innerHTML = "الرجاء إدخال جميع الأرقام | Please enter all numbers";
+        return;
+      }
+
+      // تطبيق قانون لوجنيوس
+      let dl = d + (n * (v * v) / 200);
+
+      // إظهار النتيجة النهائية
+      resultBox.style.display = "block";
+      resultBox.style.backgroundColor = "#064e3b";
+      resultBox.style.color = "#4ade80";
+      resultBox.innerHTML = 
+        "المسافة المكافئة الحقيقية: " + dl.toFixed(2) + " كم<br>" +
+        "True Equivalent Distance: " + dl.toFixed(2) + " km";
+    }
+  </script>
+
+</body>
+</html>
